@@ -1,0 +1,34 @@
+uuid = "95959390-c83e-40d2-82f9-46b403020e8f"
+name = "Script Tester"
+authors = ["Bob Swift"]
+description = "Interactively test Picard tagger scripts by combining initialization, test and display scripts, parsing each for errors and showing the evaluation result."
+categories = ["scripting", "other"]
+homepage = "https://picard-plugins-user-guides.readthedocs.io/en/latest/script_tester/user_guide.html"
+api = ['3.0']
+license = "GPL-2.0-or-later"
+license_url = "https://www.gnu.org/licenses/gpl-2.0.html"
+long_description = """
+This plugin adds a **Script Tester** page to Picard's options dialog. It provides a convenient way to experiment with tagger scripts without having to load and process files.
+
+The page contains three script editors:
+
+- **Initialization script** - evaluated first. Use this to set up variables with `$set` or other functions.
+- **Script to test** - evaluated after the initialization script and before the display script.
+- **Display script** - evaluated last. Use this to format the result that is displayed.
+
+The three scripts are combined in the order *initialization script* + *script to test* + *display script* and evaluated whenever any of the scripts changes. The result is shown in the **Result** output box.
+
+Each script is parsed individually as it is edited. If a script contains an error, the Result box identifies the script containing the error and displays the parser's error message.
+
+The initialization script can be saved to the plugin configuration using the **Save** button. The **Restore** button reloads the last saved value, which is also loaded automatically when the plugin starts.
+"""
+report_bugs_to = "https://github.com/rdswift/picard-plugin-script-tester/issues"
+
+[name_i18n]
+fr = "Testeur de scripts"
+
+[description_i18n]
+fr = "Tester de manière interactive les scripts du tagger Picard en combinant des scripts d'initialisation, de test et d'affichage, en analysant chacun d'entre eux pour détecter les erreurs et en affichant le résultat de l'évaluation."
+
+[long_description_i18n]
+fr = "Ce plugin ajoute une page **Testeur de scripts** à la boîte de dialogue des options de Picard. Il offre un moyen pratique de tester des scripts de balisage sans avoir à charger ni à traiter de fichiers.\n\nThe page contains three script editors:\n\n- **Script d'initialisation** - exécuté en premier. Utilisez-le pour définir des variables à l'aide de `$set` ou d'autres fonctions.\n- **Script à tester** - exécuté après le script d'initialisation et avant le script d'affichage.\n- **Script d'affichage** - évalué en dernier. Utilisez-le pour mettre en forme le résultat affiché.\n\nLes trois scripts sont regroupés dans l'ordre suivant : *script d'initialisation* + *script de test* + *script d'affichage* et exécutés dès qu'un des scripts est modifié. Le résultat s'affiche dans la zone de sortie **Résultat**.\n\nChaque script est analysé individuellement au fur et à mesure de sa modification. Si un script contient une erreur, la zone « Résultat » identifie le script concerné et affiche le message d'erreur généré par l'analyseur syntaxique.\n\nLe script d'initialisation peut être enregistré dans la configuration du plugin à l'aide du bouton **Enregistrer**. Le bouton **Restaurer** permet de recharger la dernière valeur enregistrée, qui est également chargée automatiquement au démarrage du plugin."
