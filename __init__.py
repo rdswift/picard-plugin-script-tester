@@ -47,20 +47,6 @@ PART_COMBINED = "combined"
 initialization_script = ""
 
 
-# def combine_scripts(initialization_script, test_script, display_script):
-#     """Combine the scripts in the order used for evaluation.
-
-#     Args:
-#         initialization_script: Script evaluated first.
-#         test_script: Script evaluated after the initialization script.
-#         display_script: Script evaluated last.
-
-#     Returns:
-#         str: The three scripts concatenated in evaluation order.
-#     """
-#     return initialization_script + test_script + display_script
-
-
 def parse_script(script):
     """Check that a script can be parsed by Picard's script parser.
 
@@ -106,7 +92,6 @@ def evaluate_scripts(initialization_script, test_script, display_script):
 
     parser = ScriptParser()
 
-    # combined = combine_scripts(initialization_script, test_script, display_script)
     combined = initialization_script + test_script
     try:
         result = parser.eval(combined)
